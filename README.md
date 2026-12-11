@@ -1,54 +1,105 @@
-# Hospital Directory Data Analytics Project
+# National Hospital Directory: A Study of Hospital Distribution and Characteristics
 
-## 1. Project Overview
+## Project Overview
 
-The **Hospital Directory Data Analytics Project** uses Python to analyse hospital directory records across India. The project examines the geographical distribution of hospitals, hospital categories, care types, systems of medicine and the availability of important directory information.
+This project examines India's National Hospital Directory dataset to understand the distribution, classification and recorded characteristics of hospitals across the country.
 
-The analysis is performed using Jupyter Notebook and Python libraries. It includes data loading, data preprocessing, exploratory data analysis, statistical visualisation and interactive charts.
+The study focuses on hospital locations, categories, healthcare types, systems of medicine, specialties, facilities and the completeness of available directory information.
 
-The main aim is to understand the patterns present in the available hospital directory records and identify areas where the quality and completeness of the information can be improved.
+Using Python and exploratory data analysis techniques, the project processes the dataset, identifies data quality issues, explores patterns and presents findings through statistical summaries and visualizations.
 
-## 2. Project Objectives
+## Project Objectives
 
-- Understand the structure and characteristics of the Hospital Directory dataset.
-- Identify missing values, placeholder values and duplicate records.
-- Correct data types and validate important fields.
-- Detect potential outliers in numerical data.
-- Validate geographical coordinates.
-- Calculate information completeness.
-- Analyse hospital distribution across states and districts.
-- Compare hospital categories, care types and systems of medicine.
-- Perform univariate, bivariate and multivariate analysis.
-- Create static and interactive visualisations.
-- Present findings, limitations and recommendations.
+- Understand the structure and characteristics of the National Hospital Directory dataset.
+- Examine the completeness and quality of hospital information.
+- Identify and handle missing values, duplicate records and inconsistent entries.
+- Analyse hospital distribution across states and geographical regions.
+- Examine hospital categories, care types and systems of medicine.
+- Explore the availability of facilities, specialties and contact information.
+- Identify unusual values and potential data quality issues.
+- Present findings through meaningful charts and interactive visualizations.
+- Provide recommendations for improving hospital directory information.
 
-## 3. Dataset Information
+## Dataset Description
 
-**Dataset:** National Hospital Directory – Geo Code and Additional Parameters
+| Attribute | Details |
+|---|---|
+| Dataset Name | Hospital Directory |
+| File Name | `hospital_directory.csv` |
+| Data Format | CSV |
+| Domain | Healthcare |
+| Geographical Coverage | India |
+| Number of Records | 30,273 |
+| Number of Features | 48 |
+| Data Source | Government of India – Open Government Data (OGD) Platform |
 
-**Source:** Government of India – data.gov.in
+**Official Dataset Reference:** National Hospital Directory – Geo Code and Additional Parameters.
 
-[Access the Hospital Directory Dataset](https://www.data.gov.in/resource/national-hospital-directory-geo-code-and-additional-parameters-updated-till-last-month)
+**Dataset URL:**  
+https://www.data.gov.in/resource/national-hospital-directory-geo-code-and-additional-parameters-updated-till-last-month
 
-**Input file:** `hospital_directory.csv`
+### Important Dataset Attributes
 
-The dataset contains hospital-related information such as:
+The dataset includes information such as:
 
-- Hospital name
-- Hospital category
+- Hospital name and category
 - Hospital care type
-- System of medicine
-- State and district
-- Subdistrict, town and village
-- Pincode
-- Geographical coordinates
+- Discipline and systems of medicine
+- State, district, subdistrict, town and village
+- PIN code and geographical coordinates
 - Specialties and facilities
-- Contact details and website
-- Bed capacity and other resource information
+- Emergency services and AYUSH information
+- Establishment year
+- Doctor and bed-related information
+- Accreditation and contact details
 
-The supplied project dataset initially contains **30,273 records and 48 columns**.
+## Project Methodology
 
-## 4. Technologies Used
+The project is organised into four major phases.
+
+### Phase 1 – Data Loading and Initial Overview
+
+- Importing the hospital directory dataset.
+- Understanding the dataset structure and dimensions.
+- Examining column names and data types.
+- Generating initial statistical summaries.
+- Identifying the characteristics of the original dataset.
+
+### Phase 2 – Data Preprocessing and Quality Engineering
+
+- Identifying missing and duplicate records.
+- Handling placeholder values such as `0`.
+- Standardising inconsistent entries.
+- Correcting data types.
+- Validating establishment years and geographical coordinates.
+- Examining unusual numerical values and potential outliers.
+- Creating data completeness indicators.
+- Preparing cleaned data for further analysis.
+
+### Phase 3 – Exploratory Data Analysis and Visualization
+
+The exploratory analysis covers descriptive, univariate, bivariate and multivariate techniques.
+
+Key areas include:
+
+- Hospital distribution across states and districts.
+- Hospital category comparisons.
+- Distribution of hospital care types.
+- Systems of medicine recorded in the directory.
+- Relationships between hospital categories and care types.
+- Geographical distribution using available coordinates.
+- Completeness and availability of directory information.
+- Interactive visualizations using Plotly.
+
+### Phase 4 – Summary, Findings and Conclusion
+
+- Summarising the results of the analysis.
+- Identifying important patterns in the available records.
+- Documenting data quality limitations.
+- Providing recommendations for improving directory information.
+- Discussing possible future improvements.
+
+## Technologies and Libraries Used
 
 | Technology | Purpose |
 |---|---|
@@ -56,199 +107,103 @@ The supplied project dataset initially contains **30,273 records and 48 columns*
 | Jupyter Notebook | Development and execution environment |
 | Pandas | Data loading, cleaning and manipulation |
 | NumPy | Numerical operations |
-| Matplotlib | Static visualisation |
-| Seaborn | Statistical visualisation |
-| Plotly | Interactive visualisation |
-| IPython | Displaying formatted notebook outputs |
+| Matplotlib | Statistical visualization |
+| Seaborn | Statistical charts |
+| Plotly | Interactive visualizations |
+| IPython | Rich notebook output and HTML rendering |
 
-## 5. Project Workflow
-
-The project is organised into four main phases.
-
-### Phase 1 – Data Loading and Initial Overview
-
-This phase focuses on understanding the original dataset before performing preprocessing.
-
-Activities:
-- Import required Python libraries.
-- Load the CSV dataset.
-- Preserve an original copy of the data.
-- Identify the number of rows and columns.
-- Display column names.
-- Examine the first and last five records.
-- Check data types.
-- Generate descriptive statistical summaries.
-
-### Phase 2 – Data Preprocessing
-
-This phase prepares the dataset for further analysis.
-
-Activities:
-- Data quality assessment.
-- Missing-value analysis.
-- Placeholder handling.
-- Duplicate investigation and removal.
-- Data type correction.
-- Outlier detection using the IQR method.
-- Establishment-year validation.
-- Geographical coordinate validation.
-- Feature engineering.
-- Information-completeness calculation.
-- Data filtering and aggregation.
-- Final validation and export.
-
-### Phase 3 – Exploratory Data Analysis (EDA)
-
-This phase examines the processed dataset using analytical questions, summary tables and visualisations.
-
-**Part A – EDA Without Visualization**
-
-Examines dataset dimensions, available hospital details, state and district records, valid hospital categories, care types, medicine systems and information completeness.
-
-**Part B – Univariate Analysis**
-
-Studies individual variables, including:
-- Hospital records across states.
-- Percentage share of hospital categories.
-- Distribution of hospital care types.
-- Information-completeness scores.
-- Distribution of medicine systems.
-
-**Part C – Bivariate Analysis**
-
-Examines relationships between two variables, including:
-- Hospital care types and hospital categories.
-- Hospital categories across leading states.
-- Systems of medicine and hospital categories.
-- Website availability and information completeness.
-- Hospital care types across leading states.
-
-**Part D – Multivariate Analysis**
-
-Examines combinations of three or more variables, including:
-- State, hospital category and care type.
-- State, district and hospital category.
-- State, district and care type.
-- Hospital care type and system of medicine across hospital categories.
-- Hospital record volume, district coverage and town coverage across states.
-
-**Part E – Interactive Visualisation Using Plotly**
-
-Includes five interactive visualisations:
-
-1. State-wise hospital directory records.
-2. Private and public/government hospital record share.
-3. Relationship between state, category and care type.
-4. Geographical locations of records with valid coordinates.
-5. Comparison of district coverage, town coverage and hospital record volume across states.
-
-### Phase 4 – Summary, Findings and Conclusion
-
-The final phase presents:
-- Project summary.
-- Key findings.
-- Limitations.
-- Recommendations.
-- Scope for future improvement.
-- Final conclusion.
-
-## 6. Installation and Setup
-
-### Step 1: Install Python
-
-Install Python through [Anaconda](https://www.anaconda.com/download) or another compatible Python environment.
-
-### Step 2: Install Required Libraries
-
-Open Anaconda Prompt or a terminal and execute:
-
-```bash
-pip install pandas numpy matplotlib seaborn plotly ipython
-```
-
-### Step 3: Prepare the Project Folder
-
-Keep the notebook and input CSV file in the same directory.
-
-Example:
+## Project Structure
 
 ```text
-Hospital_Directory_Project/
+National-Hospital-Directory/
 │
 ├── Hospital_Directory_Data_Analytics_Main_Project.ipynb
 ├── hospital_directory.csv
+├── README.md
+├── SRS_DATA_ANALYSTCS.pdf
 │
 └── Hospital_Project_Outputs/
+    ├── hospital_directory_cleaned.csv
+    ├── state_wise_summary.csv
+    └── bed_count_outliers.csv
 ```
 
-### Step 4: Open Jupyter Notebook
+*Note: The output folder and its files are generated when the relevant notebook cells are executed.*
 
-Start Jupyter Notebook using Anaconda Navigator or execute:
+## Installation and Execution
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/adeebaabdulvahid/Hospital-Directory-Data-Analysis.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Hospital-Directory-Data-Analysis
+```
+
+### 3. Install Required Libraries
+
+```bash
+pip install pandas numpy matplotlib seaborn plotly jupyter
+```
+
+### 4. Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-Open the project notebook.
+### 5. Run the Project
 
-### Step 5: Run the Notebook
+1. Open the project notebook.
+2. Ensure `hospital_directory.csv` is available in the notebook's working directory.
+3. Execute the notebook from the first cell.
+4. Run all four phases in sequence.
+5. Review the generated summaries, charts and output files.
 
-Execute the notebook cells sequentially, starting from the first cell.
+## Key Areas of Analysis
 
-Make sure the CSV file is available before running the data-loading cell.
+The project explores:
 
-## 7. Generated Output Files
+- State-wise and district-wise hospital record distribution.
+- Hospital category and care-type patterns.
+- Systems of medicine represented in the directory.
+- Relationships between different hospital characteristics.
+- Geographical coverage of records with valid coordinates.
+- Availability and completeness of hospital information.
+- Data quality issues affecting the interpretation of results.
 
-After completing preprocessing, the project creates an output folder named `Hospital_Project_Outputs`.
+## Limitations
 
-The following files are saved:
+- Some hospital records contain missing geographical coordinates, limiting map-based analysis.
+- Placeholder values such as `0` occur in several fields and must be distinguished from genuine values.
+- Bed and doctor information is incomplete, limiting comparisons involving these resources.
+- Some emergency service, facility and contact fields have limited recorded information.
+- The dataset represents the available directory records and may not contain every hospital or the latest information.
 
-| File | Description |
-|---|---|
-| `hospital_directory_cleaned.csv` | Processed hospital directory dataset |
-| `state_wise_summary.csv` | State-wise summary of hospital records |
-| `bed_count_outliers.csv` | Records identified as potential bed-count outliers |
+Therefore, the findings describe patterns within the available dataset and should not be interpreted as a complete measurement of India's healthcare infrastructure.
 
-The output files are generated during Phase 2 and can be used for further analysis.
+## Future Scope
 
-## 8. Important Notes
+- Integrating regularly updated hospital directory data.
+- Improving the completeness and validation of hospital records.
+- Developing more detailed geographical analysis.
+- Building an interactive dashboard for exploring hospital information.
+- Extending the analysis when more complete healthcare resource data becomes available.
 
-- The original dataset is preserved before preprocessing.
-- Missing values and placeholder values are handled carefully.
-- A zero value is not automatically treated as missing in every column.
-- Only valid geographical coordinates are included in geographical visualisations.
-- Potential outliers are identified for review and are not automatically assumed to be errors.
-- Some numerical resource fields contain limited usable information.
-- The results describe the records available in the supplied dataset. They do not confirm that every operating hospital or healthcare service is represented.
+## Conclusion
 
-## 9. Limitations
+This project provides a structured examination of India's National Hospital Directory. Through data preprocessing, exploratory analysis and visualization, it identifies patterns in hospital distribution and characteristics while highlighting gaps in the available information.
 
-- Hospital information is not equally complete across all columns.
-- Hospital category, care type and medicine-system details are available for a smaller subset of records.
-- Bed capacity and doctor-count fields contain very few usable positive values.
-- Missing geographical coordinates limit map coverage.
-- The analysis depends on the quality and accuracy of the source directory.
+The study demonstrates how Python-based data analysis can help understand healthcare directory records and identify opportunities to improve data quality and information accessibility.
 
-## 10. Future Improvements
+---
 
-- Add verified geographical coordinates.
-- Improve hospital resource information, including bed capacity and doctor counts.
-- Maintain updated hospital category and care-type information.
-- Develop a searchable dashboard with state and district filters.
-- Introduce regular data validation and updates.
+**Project Title:** National Hospital Directory: A Study of Hospital Distribution and Characteristics
 
-## 11. Conclusion
+**Dataset Source:** Government of India – Open Government Data (OGD) Platform
 
-The Hospital Directory Data Analytics Project uses Python to examine hospital directory information and identify patterns in geographical coverage and hospital classifications.
-
-Through data preprocessing, exploratory analysis and visualisation, the project provides an understanding of the available hospital records and highlights differences in information completeness across the dataset.
-
-The project also demonstrates the importance of accurate, complete and regularly updated healthcare directory information.
-
-## 12. Author
-
-**Project:** Hospital Directory Data Analytics  
-**Domain:** Data Analytics  
-**Programming Language:** Python  
-**Environment:** Jupyter Notebook / Anaconda
-
+**Project Domain:** Healthcare Data Analysis
